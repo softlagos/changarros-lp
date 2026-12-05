@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corazón contento</title>
+<style>
+  :root { --bg:#fffdf5; --text:#5a4a00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1812; --text:#f3e6a0; } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:16px; text-align:center; }
+  a { display:block; max-width:340px; width:100%; transition:transform .15s; -webkit-tap-highlight-color:transparent; }
+  a:active { transform:scale(.97); }
+  img { width:100%; height:auto; display:block; border-radius:16px; }
+  p { font-size:18px; font-weight:600; margin:18px 0 0; }
+  #err { font-size:14px; font-weight:400; margin-top:8px; }
+</style>
+</head>
+<body>
+  <a id="logo" href="#">
+    <img src="logo.jpg" alt="Corazón contento">
+  </a>
+  <p id="txt">Haz click para entrar a la app</p>
+  <div id="err"></div>
+
+<script>
+  var SCHEME = "changarros://t/";
+  var n = new URLSearchParams(location.search).get("t");
+  var logo = document.getElementById("logo");
+
+  if (n && /^\d+$/.test(n)) {
+    var link = SCHEME + n;
+    logo.href = link;
+    // Intenta abrir la app automáticamente; si el navegador lo bloquea, basta con tocar el logo
+    window.location.href = link;
+  } else {
+    document.getElementById("txt").textContent = "Enlace no válido";
+    document.getElementById("err").textContent = "Falta el número en la dirección (ej. ?t=3895).";
+    logo.removeAttribute("href");
+  }
+</script>
+</body>
+</html>
